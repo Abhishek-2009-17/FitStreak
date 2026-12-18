@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1010">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>FitStreak — Move with purpose</title>
+<style>
+:root{--bg:#0b1010;--panel:#131b19;--panel2:#1a2421;--line:#293630;--text:#f3f7f1;--muted:#9aa99f;--lime:#b7f34a;--lime2:#d7ff8b;--danger:#ff8c80;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#263728 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0} .app{max-width:1050px;margin:auto;padding:18px 16px 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:var(--lime);color:#17210e;display:grid;place-items:center;font-size:23px;font-weight:900}.brand h1{font-size:21px;line-height:1.1;margin:0}.brand small{color:var(--muted)}.lang{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px}
+h2{font-size:20px;margin:0 0 13px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,#17211e,#111816);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.hero{grid-column:span 12;display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(115deg,#263b25,#17231b 68%)}.hero h2{font-size:25px;margin-bottom:4px}.hero p{margin:0;color:#c1d0c2}.hero .spark{font-size:48px}
+.stat{grid-column:span 3}.stat strong{font-size:27px;display:block;color:var(--lime)}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:10px;border-radius:20px;background:#2a342e;overflow:hidden;margin:13px 0 7px}.progress i{display:block;height:100%;width:0;background:var(--lime);border-radius:20px;transition:width .25s}
+.two{grid-column:span 6}.full{grid-column:span 12}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;background:#0d1412;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #7fae35}
+.btn{background:var(--lime);color:#17210e;padding:11px 15px;border-radius:12px;font-weight:750}.btn.secondary{background:#26332d;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#442522;color:#ffd4ce}.btn.small{padding:7px 10px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row>*{flex:1}.activity-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.activity{background:#0e1613;color:var(--text);border:1px solid var(--line);padding:12px 7px;border-radius:13px;text-align:center}.activity.selected{border-color:var(--lime);background:#24351e}.activity b{display:block;font-size:13px}.activity span{font-size:22px}
+.timer{font-size:42px;font-weight:800;letter-spacing:2px;text-align:center;margin:14px 0;color:var(--lime)}.timer-status{text-align:center;color:var(--muted);font-size:13px}
+.bars{height:155px;display:flex;align-items:end;justify-content:space-around;gap:8px;padding:10px 2px 0;border-bottom:1px solid var(--line)}.bar-wrap{height:100%;display:flex;flex:1;flex-direction:column;justify-content:end;align-items:center;gap:6px;min-width:0}.bar{width:min(30px,75%);background:linear-gradient(#d7ff8b,#8abf34);border-radius:8px 8px 2px 2px;min-height:2px}.bar-label{font-size:11px;color:var(--muted)}.bar-value{font-size:10px;color:var(--muted)}
+.alert{padding:11px 12px;border-radius:12px;background:#26351e;border:1px solid #465b30;margin:8px 0;font-size:13px}.alert.warn{background:#392a20;border-color:#73513a}
+.log{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.log:last-child{border:0}.log-title{font-weight:700}.log-actions{display:flex;gap:6px;flex-shrink:0}
+.bot-fab{position:fixed;right:18px;bottom:20px;width:56px;height:56px;border-radius:50%;background:var(--lime);color:#18220f;font-size:24px;box-shadow:0 8px 28px #0008;z-index:10}.chat{position:fixed;right:16px;bottom:88px;width:min(340px,calc(100vw - 32px));background:#17211e;border:1px solid var(--line);border-radius:18px;padding:15px;z-index:10;box-shadow:0 15px 50px #0009;display:none}.chat.open{display:block}.chat p{font-size:13px;color:#d1dbd1}.chat-head{display:flex;justify-content:space-between;align-items:center}.quote{color:var(--lime2);font-size:13px;text-align:center;min-height:38px;margin:12px 0}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}.modal-box{width:min(430px,100%);background:#17211e;border:1px solid var(--line);border-radius:20px;padding:19px;max-height:90vh;overflow:auto}
+footer{text-align:center;margin:24px 0;color:var(--muted);font-size:11px}
+@media(max-width:700px){.app{padding:14px 12px 100px}.stat{grid-column:span 6}.two{grid-column:span 12}.hero h2{font-size:21px}.hero .spark{font-size:38px}.card{padding:14px}}
+@media(min-width:900px){.app{padding-top:28px}.hero{padding:25px}.activity-list{grid-template-columns:repeat(4,1fr)}}
+
+/* FitStreak visual refresh */
+body{background:radial-gradient(ellipse at 80% -10%,#263b2c 0,transparent 38%),#090f0c}
+.app{max-width:980px;padding-top:22px}
+.brand{gap:12px}.logo{box-shadow:0 7px 24px #b7f34a25}.brand h1{letter-spacing:-.7px}.brand small{letter-spacing:1.1px;text-transform:uppercase;font-size:10px}
+.card{box-shadow:0 10px 30px #00000018;transition:border-color .2s}.card h2{letter-spacing:-.45px}
+.hero{min-height:150px;padding:23px;background:linear-gradient(115deg,#2b432e,#18251d 70%);border-color:#405b40}.hero h2{font-size:26px;letter-spacing:-.8px}.hero .spark{color:var(--lime);text-shadow:0 0 24px #b7f34a50}
+.stat{background:linear-gradient(145deg,#17221b,#111914)}.stat strong{letter-spacing:-1.2px}
+.btn{box-shadow:0 5px 15px #b7f34a12}.activity{transition:.18s}.activity:active,.btn:active{transform:scale(.98)}
+.app main.grid>section[data-page]{transition:opacity .18s}.app main.grid>section[data-page].page-hidden{display:none}
+.bottom-nav{position:fixed;z-index:9;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#101813ed;backdrop-filter:blur(18px);border-top:1px solid #2c3a30;display:flex;justify-content:center}.bottom-nav-inner{width:min(560px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.nav-btn{border:0;background:transparent;color:#87968b;border-radius:13px;padding:7px 3px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px}.nav-btn .nav-icon{font-size:20px;line-height:1.1}.nav-btn.active{background:#293a2b;color:var(--lime)}
+.bot-fab{bottom:88px;right:17px;width:53px;height:53px;border:3px solid #17231b;box-shadow:0 8px 25px #0009}.chat{bottom:151px}
+@media(min-width:700px){.app{padding-left:24px;padding-right:24px}.stat{grid-column:span 3}.hero{padding:28px}.bottom-nav{padding-top:10px}}
+
+
+.abhi-panel{border-color:#526d3b;background:linear-gradient(145deg,#1b2b20,#111a16)}
+.coach-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.coach-chip{background:#0d1711;border:1px solid #344638;border-radius:13px;padding:11px;min-width:0}.coach-chip strong{display:block;color:var(--lime);font-size:12px;margin-bottom:4px}.coach-chip span{font-size:12px;color:#d2ddd2}.coach-next{border:1px solid #526d3b;background:#24351e;border-radius:13px;padding:12px;margin:10px 0;font-size:13px}.activity-breakdown{display:grid;gap:10px}.break-row{display:grid;grid-template-columns:105px 1fr 48px;align-items:center;gap:9px;font-size:12px}.break-track{height:10px;background:#29362e;border-radius:20px;overflow:hidden}.break-track i{display:block;height:100%;background:linear-gradient(90deg,#8abf34,#d7ff8b);border-radius:20px}.progress-note{padding:12px;border:1px solid var(--line);border-radius:12px;background:#0e1712;color:var(--muted);font-size:13px}
+@media(max-width:520px){.coach-insights{grid-template-columns:1fr}}.abhi-top{display:flex;align-items:center;gap:11px;margin-bottom:13px}.abhi-avatar{width:43px;height:43px;display:grid;place-items:center;border-radius:15px;background:var(--lime);color:#17210e;font-size:25px}.abhi-live{margin-left:auto;color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.7px}.abhi-message{padding:14px;border:1px solid #344638;background:#0e1712;border-radius:14px;min-height:66px;white-space:pre-wrap;color:#e4eee4}.abhi-quick{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.abhi-compose{display:flex;gap:8px}.abhi-compose input{flex:1;min-width:0}.abhi-compose button{flex:0 0 auto}.bot-fab{bottom:88px}
+@media(max-width:420px){.abhi-compose{gap:6px}.abhi-compose button{padding:10px 12px}}
+/* Dashboard spotlight */
+.hero{position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #b7f34a20;border-radius:50%;right:-65px;top:-95px;box-shadow:0 0 0 24px #b7f34a08,0 0 0 48px #b7f34a06;pointer-events:none}
+.hero-kicker,.section-kicker{font-size:10px;font-weight:850;letter-spacing:1.5px;color:var(--lime);display:block;margin-bottom:8px}
+.hero-bottom{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:18px}.hero-bottom #todayDate{font-size:12px;color:#c3d0c4}.hero-cta{padding:9px 13px;font-size:12px}
+.today-focus{grid-column:span 12;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(115deg,#1b2a20,#111a16);border-color:#3b5238;overflow:hidden}
+.today-copy h2{font-size:36px;line-height:1.1;margin:4px 0}.today-copy h2 small{font-size:15px;color:var(--muted);font-weight:600}.today-copy p{margin:4px 0 12px;font-size:13px}
+.today-tag{display:inline-flex;background:#293b29;color:#d9f7b4;border:1px solid #40583b;border-radius:20px;padding:6px 10px;font-size:11px}
+.today-ring{width:112px;height:112px;flex:0 0 112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lime) var(--today-progress),#2a382d 0);position:relative}
+.today-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#152019}
+.today-ring>div{position:relative;display:flex;flex-direction:column;align-items:center}.today-ring strong{font-size:22px;color:var(--lime)}.today-ring span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+.stat{position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:55px;height:55px;border-radius:50%;right:-22px;bottom:-25px;background:#b7f34a0b}
+@media(max-width:520px){.today-focus{padding:15px}.today-ring{width:92px;height:92px;flex-basis:92px}.today-ring strong{font-size:19px}.hero-bottom{gap:9px}.hero-cta{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">F</div><div><h1>FitStreak</h1><small id="tagline">Move with purpose</small></div></div>
+ <select class="lang" id="language" aria-label="Language"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option></select>
+</header>
+<main class="grid">
+ <section data-page="home" class="card hero"><div><div class="hero-kicker">YOUR DAILY MOVEMENT SPACE</div><h2 id="hello">Small steps. Strong habits.</h2><p id="heroText">Your activity journey, one day at a time.</p><div class="hero-bottom"><span id="todayDate"></span><button class="btn hero-cta" id="dashboardStart" type="button">＋ Start an activity</button></div></div><div class="spark">✦</div></section>
+ <section data-page="home" class="card today-focus">
+  <div class="today-copy"><span class="section-kicker">TODAY'S SNAPSHOT</span><h2><span id="todayMinutes">0</span><small> min</small></h2><p id="todayActivity" class="muted">Your activity will appear here.</p><div class="today-tag" id="todayTag">A fresh day, a fresh start ✨</div></div>
+  <div class="today-ring" id="todayRing" style="--today-progress:0%"><div><strong id="todayRingPercent">0%</strong><span>weekly goal</span></div></div>
+ </section>
+ <section data-page="home" class="card stat"><strong id="totalMinutes">0</strong><span id="statMinutes">Minutes · last 7 days</span></section>
+ <section data-page="home" class="card stat"><strong id="activeDays">0</strong><span id="statDays">Active days · last 7 days</span></section>
+ <section data-page="home" class="card stat"><strong id="goalPercent">0%</strong><span id="statProgress">Weekly goal progress</span></section>
+ <section data-page="home" class="card stat"><strong id="streak">0</strong><span id="statStreak">Day streak</span></section>
+ <section data-page="home" class="card stat"><strong id="weeklyCalories">—</strong><span id="weeklyCaloriesLabel">Estimated calories · last 7 days</span><small id="weeklyCaloriesNote" class="tiny">Add weight in Profile for an estimate</small></section>
+ <section data-page="home" class="card full">
+  <div class="row"><div><h2 id="goalHeading">Weekly goal</h2><div class="muted" id="goalSummary">0 of 150 minutes</div></div><div style="max-width:145px"><input id="goalInput" type="number" min="1" max="10080" value="150" aria-label="Weekly goal in minutes"></div><button class="btn small" id="saveGoal">Save goal</button></div>
+  <div class="progress"><i id="goalBar"></i></div><div class="tiny" id="remaining">150 minutes to go</div>
+ </section>
+ <section data-page="home" class="card two"><h2 id="chartHeading">Your last 7 days</h2><div class="bars" id="weekChart"></div></section>
+ <section data-page="home" class="card two"><h2 id="alertHeading">Smart alerts</h2><div id="alerts" aria-live="polite"></div></section>
+ <section data-page="home" class="card two" id="notificationCard">
+  <h2>Abhi Bot notifications</h2>
+  <p class="muted" style="margin:0 0 10px">Opt in to a gentle reminder after 3 days without a logged activity. Background delivery needs the Firebase setup described in README; activity history stays on this device.</p>
+  <div class="row"><button class="btn secondary" id="enableNotifications" type="button">Enable background reminders</button><span class="tiny" id="notificationStatus" aria-live="polite">Push setup not configured</span></div>
+  <p class="tiny">You can disable reminders from your browser notification settings. Push delivery depends on browser and device settings.</p>
+ </section>
+ <section data-page="home" class="card full abhi-panel" id="abhiDashboard">
+  <div class="abhi-top"><div class="abhi-avatar">✦</div><div><h2 style="margin:0">Abhi Bot</h2><div class="tiny">Your dashboard guide · here whenever you need</div></div><span class="abhi-live">● READY</span></div>
+  <div class="abhi-message" id="abhiReply" aria-live="polite">Hi! I’m Abhi. Tell me what you need—your progress, your activity pattern, a duration suggestion, or motivation. You choose the activity; I’ll guide you.</div>
+  <h3 style="margin-top:14px">Your activity intelligence</h3>
+  <div class="coach-insights" id="coachInsights" aria-live="polite"><div class="coach-chip"><strong>CONSISTENCY</strong><span>Learning your pattern…</span></div><div class="coach-chip"><strong>ENERGY SIGNAL</strong><span>Waiting for activity ratings…</span></div><div class="coach-chip"><strong>FAVOURITE MOVE</strong><span>Waiting for activity history…</span></div></div>
+  <div class="coach-next" id="coachNext">✦ Abhi’s next-step idea will adapt to your saved activity and energy ratings.</div>
+  <div class="abhi-quick"><button class="btn secondary small" data-botcmd="progress">My progress</button><button class="btn secondary small" data-botcmd="pattern">My pattern</button><button class="btn secondary small" data-botcmd="suggest">Suggest duration</button><button class="btn secondary small" data-botcmd="motivate">Motivate me</button></div>
+  <form class="abhi-compose" id="abhiForm"><input id="abhiInput" maxlength="180" autocomplete="off" placeholder="Ask Abhi Bot… e.g. how am I doing?" aria-label="Message Abhi Bot"><button class="btn" type="submit">Send</button></form>
+  <p class="tiny" style="margin:9px 0 0">Abhi uses your saved activity data on this device. It gives guidance, not medical advice, and never starts a workout for you.</p>
+ </section>
+ <section data-page="activity" class="card two">
+  <h2 id="workoutHeading">Start an activity</h2>
+  <div class="activity-list" id="activities"></div>
+  <div class="field"><label id="durationLabel" for="duration">Choose duration (minutes)</label><input id="duration" type="number" min="1" max="600" value="20"></div>
+  <p class="tiny" id="botSuggestion">Abhi Bot will suggest a comfortable duration after you choose an activity.</p>
+  <div class="timer" id="timer">00:00</div><div class="timer-status" id="timerStatus">Ready when you are</div>
+  <div class="quote" id="quote"></div>
+  <div class="row"><button class="btn" id="startBtn">Start</button><button class="btn secondary" id="pauseBtn" disabled>Pause</button><button class="btn secondary" id="resumeBtn" disabled>Resume</button><button class="btn danger" id="stopBtn" disabled>Stop</button></div>
+ </section>
+ <section data-page="activity" class="card two">
+  <h2 id="manualHeading">Add an activity</h2>
+  <div class="field"><label id="activityLabel" for="manualActivity">Activity</label><select id="manualActivity"></select></div>
+  <div class="row"><div class="field"><label id="minutesLabel" for="manualMinutes">Minutes</label><input id="manualMinutes" type="number" min="1" max="1440" placeholder="e.g. 25"></div><div class="field"><label id="dateLabel" for="manualDate">Date</label><input id="manualDate" type="date"></div></div>
+  <div class="field"><label id="energyLabel" for="manualEnergy">Energy after activity (1–5)</label><select id="manualEnergy"><option value="">Choose rating</option><option value="1">1 · Very low</option><option value="2">2 · Low</option><option value="3">3 · Okay</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></div>
+  <button class="btn" id="addEntry">Save activity</button>
+  <p class="tiny" id="manualHint">You can also use the workout timer above.</p>
+ </section>
+ <section data-page="home" class="card full">
+  <h2 id="historyHeading">Activity history</h2>
+  <div class="row"><div class="field"><label id="filterLabel" for="filterActivity">Filter by activity</label><select id="filterActivity"><option value="">All activities</option></select></div><div class="field"><label id="fromLabel" for="fromDate">From date</label><input type="date" id="fromDate"></div><div class="field"><label id="toLabel" for="toDate">To date</label><input type="date" id="toDate"></div></div>
+  <div id="history"></div>
+ </section>
+ <section data-page="progress" class="card full">
+  <h2>Progress overview</h2>
+  <p class="muted">A rolling 7-day view: today and the previous six days.</p>
+  <div class="grid">
+   <div class="card stat"><strong id="progressTotal">0</strong><span>Active minutes · 7 days</span></div>
+   <div class="card stat"><strong id="progressDays">0</strong><span>Active days · 7 days</span></div>
+   <div class="card stat"><strong id="progressAverage">0</strong><span>Average minutes · active day</span></div>
+   <div class="card stat"><strong id="progressEnergy">—</strong><span>Average energy · 1–5</span></div>
+  </div>
+  <h3 style="margin-top:18px">Minutes by activity</h3>
+  <div id="activityBreakdown" class="activity-breakdown"></div>
+  <div class="progress-note" style="margin-top:14px">Progress is descriptive, not a competition. Rest days are normal; there is no need to make up missed minutes.</div>
+ </section>
+ <section data-page="profile" class="card two">
+  <h2 id="profileHeading">Optional profile</h2>
+  <div class="field"><label id="nameLabel" for="displayName">Display name</label><input id="displayName" maxlength="30" placeholder="Your name"></div>
+  <div class="field"><label id="weightLabel" for="weight">Weight (kg) · optional, for estimates only</label><input id="weight" type="number" min="20" max="300" step=".1" placeholder="e.g. 60"></div>
+  <button class="btn secondary" id="saveProfile">Save profile</button>
+  <p class="tiny" id="calorieNote">Calorie figures are rough estimates, not measurements.</p>
+ </section>
+ <section data-page="profile" class="card two">
+  <h2 id="missedHeading">Missed a day?</h2><p class="muted" id="missedText">A missed day is okay. What got in the way?</p>
+  <div class="field"><select id="missedReason"><option value="">Choose a reason</option><option>Busy with studies</option><option>Family or personal work</option><option>Not feeling well</option><option>Needed rest</option><option>Bad weather</option><option>Forgot</option><option>Other</option></select></div>
+  <button class="btn secondary" id="saveMissed">Get a suggestion</button><p class="tiny" id="missedAdvice"></p>
+ </section>
+</main>
+<footer>FitStreak · Activity and profile data stay in this browser. No account or workout-data server required.</footer>
+</div>
+
+
+<nav class="bottom-nav" aria-label="Main navigation"><div class="bottom-nav-inner">
+<button class="nav-btn active" data-view="home"><span class="nav-icon">⌂</span>Home</button>
+<button class="nav-btn" data-view="activity"><span class="nav-icon">◉</span>Activity</button>
+<button class="nav-btn" data-view="progress"><span class="nav-icon">▥</span>Progress</button>
+<button class="nav-btn" data-view="profile"><span class="nav-icon">◎</span>Profile</button>
+</div></nav>
+<button class="bot-fab" id="botFab" aria-label="Go to Abhi Bot">✦</button>
+<div class="modal" id="editModal"><div class="modal-box"><h2 id="editHeading">Edit activity</h2><input type="hidden" id="editId"><div class="field"><label for="editActivity">Activity</label><select id="editActivity"></select></div><div class="field"><label for="editMinutes">Minutes</label><input id="editMinutes" type="number" min="1" max="1440"></div><div class="field"><label for="editDate">Date</label><input id="editDate" type="date"></div><div class="field"><label for="editEnergy">Energy after activity</label><select id="editEnergy"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div><div class="row"><button class="btn" id="updateEntry">Update</button><button class="btn secondary" id="cancelEdit">Cancel</button></div></div></div>
+<div class="modal" id="energyModal"><div class="modal-box"><h2 id="finishHeading">How was your energy?</h2><p class="muted" id="finishText">Rate how you feel after this activity.</p><div class="field"><select id="finishEnergy"><option value="">Choose 1–5</option><option value="1">1 · Very low</option><option value="2">2 · Low</option><option value="3">3 · Okay</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></div><div class="row"><button class="btn" id="finishSave">Save workout</button><button class="btn secondary" id="finishCancel">Discard</button></div></div></div>
+<script>
+"use strict";
+const KEY="fitstreak_v1";
+const activities=[["Walking","🚶"],["Running","🏃"],["Yoga","🧘"],["Gym","🏋️"],["Cycling","🚴"],["Sports","⚽"],["Dance","💃"],["Stretching","🤸"],["Swimming","🏊"],["Other","✨"]];
+const quotes=["Every small step counts.","Consistency grows one choice at a time.","Move at your own pace.","Progress is built with patience.","You showed up. That matters.","A little movement can refresh your day.","Rest and recovery are part of progress."];
+const translations={
+en:{tag:"Move with purpose",hello:"Small steps. Strong habits.",hero:"Your activity journey, one day at a time.",goal:"Weekly goal",chart:"Your last 7 days",alerts:"Smart alerts",workout:"Start an activity",manual:"Add an activity",history:"Activity history",profile:"Optional profile",missed:"Missed a day?",save:"Save activity",ready:"Ready when you are",minutes:"Minutes · last 7 days",days:"Active days · last 7 days",progress:"Weekly goal progress",streak:"Day streak",duration:"Choose duration (minutes)",suggest:"You choose the activity. Abhi Bot suggests a comfortable duration.",remaining:"{n} minutes to go",all:"All activities",noHistory:"No activities yet. Your saved workouts will appear here.",three:"No activity logged for 3 days. A gentle restart is okay.",goalAlert:"You have reached your weekly goal. Great consistency!",name:"Display name",weight:"Weight (kg) · optional, for estimates only"},
+bn:{tag:"উদ্দেশ্য নিয়ে এগিয়ে চলো",hello:"ছোট পদক্ষেপেই গড়ে ওঠে অভ্যাস।",hero:"প্রতিদিন একটু একটু করে এগিয়ে চলো।",goal:"সাপ্তাহিক লক্ষ্য",chart:"গত ৭ দিনের হিসাব",alerts:"স্মার্ট অ্যালার্ট",workout:"অ্যাক্টিভিটি শুরু করো",manual:"অ্যাক্টিভিটি যোগ করো",history:"অ্যাক্টিভিটির ইতিহাস",profile:"ঐচ্ছিক প্রোফাইল",missed:"কোনো দিন বাদ পড়েছে?",save:"অ্যাক্টিভিটি সেভ",ready:"শুরু করার জন্য প্রস্তুত",minutes:"মিনিট · গত ৭ দিন",days:"সক্রিয় দিন · গত ৭ দিন",progress:"সাপ্তাহিক লক্ষ্যের অগ্রগতি",streak:"টানা সক্রিয় দিন",duration:"সময় বেছে নাও (মিনিট)",suggest:"অ্যাক্টিভিটি তুমি বেছে নেবে। Abhi Bot উপযুক্ত সময়ের পরামর্শ দেবে।",remaining:"আর {n} মিনিট বাকি",all:"সব অ্যাক্টিভিটি",noHistory:"এখনও কোনো অ্যাক্টিভিটি নেই।",three:"৩ দিন কোনো অ্যাক্টিভিটি যোগ হয়নি। ধীরে আবার শুরু করাই যথেষ্ট।",goalAlert:"সাপ্তাহিক লক্ষ্য পূরণ হয়েছে! দারুণ ধারাবাহিকতা!",name:"প্রদর্শনের নাম",weight:"ওজন (কেজি) · ঐচ্ছিক, শুধু আনুমানিক হিসাবের জন্য"},
+hi:{tag:"इरादे के साथ आगे बढ़ें",hello:"छोटे कदम, मजबूत आदतें।",hero:"हर दिन थोड़ा आगे बढ़ें।",goal:"साप्ताहिक लक्ष्य",chart:"पिछले 7 दिन",alerts:"स्मार्ट अलर्ट",workout:"गतिविधि शुरू करें",manual:"गतिविधि जोड़ें",history:"गतिविधि इतिहास",profile:"वैकल्पिक प्रोफ़ाइल",missed:"क्या कोई दिन छूट गया?",save:"गतिविधि सेव करें",ready:"जब चाहें शुरू करें",minutes:"मिनट · पिछले 7 दिन",days:"सक्रिय दिन · पिछले 7 दिन",progress:"साप्ताहिक लक्ष्य प्रगति",streak:"लगातार सक्रिय दिन",duration:"समय चुनें (मिनट)",suggest:"गतिविधि आप चुनें। Abhi Bot समय सुझाएगा।",remaining:"{n} मिनट बाकी",all:"सभी गतिविधियाँ",noHistory:"अभी कोई गतिविधि नहीं है।",three:"3 दिनों से कोई गतिविधि दर्ज नहीं हुई। धीरे-धीरे फिर शुरू करें।",goalAlert:"साप्ताहिक लक्ष्य पूरा हुआ!",name:"प्रदर्शन नाम",weight:"वज़न (kg) · वैकल्पिक, केवल अनुमान के लिए"}
+};
+let state=loadState(),selectedActivity="Walking",timerState="idle",timerStart=0,elapsedBefore=0,tick=null,quoteIndex=0,pendingWorkout=null;
+const $=id=>document.getElementById(id);
+function fmtDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function today(){return fmtDate(new Date())}
+function isRealDate(value){if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const [y,m,d]=value.split("-").map(Number);const x=new Date(y,m-1,d,12);return x.getFullYear()===y&&x.getMonth()===m-1&&x.getDate()===d}
+function loadState(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.entries))return {...x,goal:Number(x.goal)||150,entries:x.entries};}catch(e){}return {goal:150,entries:[],profile:{name:"",weight:""},missed:{}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateOffset(n){let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return fmtDate(d)}
+function last7(){let a=[];for(let i=6;i>=0;i--)a.push(dateOffset(-i));return a}
+function inLast7(d){return last7().includes(d)}
+function weekEntries(){return state.entries.filter(e=>inLast7(e.date))}
+function total(){return weekEntries().reduce((s,e)=>s+e.minutes,0)}
+function activityEmoji(name){return (activities.find(a=>a[0]===name)||["","•"])[1]}
+function render(){let t=translations[$("language").value]||translations.en; $("tagline").textContent=t.tag;$("hello").textContent=state.profile.name?`Hi, ${state.profile.name}!`:t.hello;$("heroText").textContent=t.hero;
+$("goalHeading").textContent=t.goal;$("chartHeading").textContent=t.chart;$("alertHeading").textContent=t.alerts;$("workoutHeading").textContent=t.workout;$("manualHeading").textContent=t.manual;$("historyHeading").textContent=t.history;$("profileHeading").textContent=t.profile;$("missedHeading").textContent=t.missed;
+$("statMinutes").textContent=t.minutes;$("statDays").textContent=t.days;$("statProgress").textContent=t.progress;$("statStreak").textContent=t.streak;$("durationLabel").textContent=t.duration;$("goalInput").value=state.goal;
+let w=weekEntries(),sum=total(),days=new Set(w.map(e=>e.date)).size,pct=Math.min(100,Math.round(sum/state.goal*100));
+$("totalMinutes").textContent=sum;$("activeDays").textContent=days;$("goalPercent").textContent=pct+"%";$("goalSummary").textContent=`${sum} / ${state.goal} minutes`;$("goalBar").style.width=pct+"%";$("remaining").textContent=t.remaining.replace("{n}",Math.max(0,state.goal-sum));
+$("streak").textContent=calcStreak();
+const weightAvailable=Number(state.profile.weight)>0;
+const weeklyCalorieEstimate=weightAvailable?w.reduce((n,e)=>n+(estimateCalories(e.activity,e.minutes)||0),0):null;
+$("weeklyCalories").textContent=weeklyCalorieEstimate===null?"—":weeklyCalorieEstimate.toLocaleString();
+$("weeklyCaloriesLabel").textContent="Estimated calories · last 7 days";
+$("weeklyCaloriesNote").textContent=weightAvailable?"Approximate estimate, not a measurement":"Add weight in Profile for an estimate";
+const todayKey=today(),todayLogs=state.entries.filter(e=>e.date===todayKey),todaySum=todayLogs.reduce((n,e)=>n+e.minutes,0),todayPct=Math.min(100,Math.round(sum/state.goal*100));
+$("todayMinutes").textContent=todaySum;
+$("todayActivity").textContent=todayLogs.length?todayLogs.map(e=>`${activityEmoji(e.activity)} ${e.activity}`).join(" · "):"No activity logged today — that's okay.";
+$("todayDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
+$("todayRing").style.setProperty("--today-progress",todayPct+"%");
+$("todayRingPercent").textContent=todayPct+"%";
+$("todayTag").textContent=todaySum?"Nice work showing up today ✨":"A fresh day, a fresh start ✨";
+renderChart();renderAlerts(t);renderHistory();renderProgress();updateCoachInsights();updateAbhiDashboardSummary();$("displayName").value=state.profile.name||"";$("weight").value=state.profile.weight||""}
+function calcStreak(){let d=new Date();d.setHours(12,0,0,0);let n=0;while(true){let key=fmtDate(d);if(!state.entries.some(e=>e.date===key))break;n++;d.setDate(d.getDate()-1)}return n}
+function renderChart(){let dates=last7(),labels=dates.map(d=>new Date(d+"T12:00:00").toLocaleDateString(undefined,{weekday:"short"}));let vals=dates.map(d=>state.entries.filter(e=>e.date===d).reduce((s,e)=>s+e.minutes,0));let max=Math.max(30,...vals);$("weekChart").innerHTML=dates.map((d,i)=>`<div class="bar-wrap"><span class="bar-value">${vals[i]}</span><div class="bar" style="height:${Math.max(2,vals[i]/max*105)}px"></div><span class="bar-label">${labels[i]}</span></div>`).join("")}
+function renderProgress(){
+ const recent=weekEntries(),days=new Set(recent.map(e=>e.date)).size,totalMinutes=recent.reduce((a,e)=>a+e.minutes,0);
+ const energy=recent.filter(e=>Number.isFinite(Number(e.energy))&&Number(e.energy)>0).map(e=>Number(e.energy));
+ $("progressTotal").textContent=totalMinutes;$("progressDays").textContent=days;
+ $("progressAverage").textContent=days?Math.round(totalMinutes/days):0;
+ $("progressEnergy").textContent=energy.length?(energy.reduce((a,b)=>a+b,0)/energy.length).toFixed(1):"—";
+ const sums={};recent.forEach(e=>sums[e.activity]=(sums[e.activity]||0)+e.minutes);
+ const entries=Object.entries(sums).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...entries.map(x=>x[1]));
+ $("activityBreakdown").innerHTML=entries.length?entries.map(([name,value])=>`<div class="break-row"><span>${activityEmoji(name)} ${escapeHtml(name)}</span><div class="break-track"><i style="width:${Math.round(value/max*100)}%"></i></div><strong>${value}m</strong></div>`).join(""):'<p class="muted">Log an activity to see your breakdown.</p>';
+}
+function daysSince(dateString){if(!dateString)return null;const a=new Date(dateString+"T12:00:00"),b=new Date(today()+"T12:00:00");return Math.floor((b-a)/86400000)}
+function renderAlerts(t){
+ let a=[];let dates=state.entries.map(e=>e.date).sort();let last=dates.at(-1);let gap=last?daysSince(last):null;
+ if(gap===null)a.push(`<div class="alert warn">Start by adding your first activity. Abhi Bot can help you plan a comfortable start.</div>`);
+ else if(gap>=3)a.push(`<div class="alert warn">${t.three} <span class="tiny">(${gap} days since your last log)</span></div>`);
+ const left=Math.max(0,state.goal-total());
+ if(left===0)a.push(`<div class="alert">${t.goalAlert}</div>`);
+ else a.push(`<div class="alert">${t.remaining.replace("{n}",left)} · ${Math.min(100,Math.round(total()/state.goal*100))}% completed</div>`);
+ if(last&&gap===0&&total()<state.goal)a.push(`<div class="alert">Nice work logging activity today. Keep your next step comfortable and realistic.</div>`);
+ $("alerts").innerHTML=a.join("");
+}
+function updateAbhiDashboardSummary(){
+ const sum=total(),days=new Set(weekEntries().map(e=>e.date)).size;
+ const left=Math.max(0,state.goal-sum),pct=Math.min(100,Math.round(sum/state.goal*100));
+ const lang=$("language").value;
+ const message=lang==="bn"
+  ?`গত ৭ দিনে ${sum} মিনিট activity হয়েছে, ${days} দিন active ছিলে। তোমার goal-এর ${pct}% পূরণ হয়েছে; ${left} মিনিট বাকি। নিজের স্বাচ্ছন্দ্য অনুযায়ী এগোও—তাড়াহুড়োর দরকার নেই।`
+  :lang==="hi"
+  ?`पिछले 7 दिनों में ${sum} मिनट गतिविधि हुई और ${days} सक्रिय दिन रहे। लक्ष्य का ${pct}% पूरा है; ${left} मिनट बाकी हैं। अपनी सहज गति से आगे बढ़ें—जल्दी करने की ज़रूरत नहीं।`
+  :`You’ve logged ${sum} active minutes across ${days} active days in the last 7 days. That’s ${pct}% of your goal, with ${left} minutes remaining. Keep it comfortable—there’s no need to rush.`;
+ $("abhiReply").textContent=message;
+}
+function updateCoachInsights(){
+ const recent=weekEntries(),activeDays=new Set(recent.map(e=>e.date)).size;
+ const energies=recent.filter(e=>Number(e.energy)>0).map(e=>Number(e.energy));
+ const avg=energies.length?energies.reduce((a,b)=>a+b,0)/energies.length:null;
+ const counts={};recent.forEach(e=>counts[e.activity]=(counts[e.activity]||0)+e.minutes);
+ const favourite=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+ const consistency=activeDays===0?'No sessions yet':`${activeDays} active day${activeDays===1?'':'s'} / 7`;
+ const energy=avg===null?'Add an energy rating':avg>=4?'Mostly good energy':avg>=3?'Mixed / steady energy':'Take recovery seriously';
+ const move=favourite?`${favourite[0]} · ${favourite[1]} min`:'Not enough data yet';
+ $('coachInsights').innerHTML=`<div class="coach-chip"><strong>CONSISTENCY</strong><span>${consistency}</span></div><div class="coach-chip"><strong>ENERGY SIGNAL</strong><span>${energy}</span></div><div class="coach-chip"><strong>TOP ACTIVITY</strong><span>${escapeHtml(move)}</span></div>`;
+ let next='Log an activity and an energy rating; Abhi will start spotting patterns.';
+ if(recent.length){if(avg!==null&&avg<2.6)next='✦ Your recent energy ratings look low. Consider rest or a gentle option if you feel well; you do not need to make up missed minutes.';else if(activeDays>=5)next='✦ You have been active on several days. Keep listening to your body and leave room for recovery.';else if(activeDays===0)next='✦ No activity logged in the last 7 days. If you feel ready, choose an activity you enjoy and start comfortably.';else next=`✦ Your recent pattern shows ${activeDays} active day${activeDays===1?'':'s'}. Pick the activity yourself; I can suggest a comfortable duration.`;}
+ $('coachNext').textContent=next;
+}
+function renderHistory(){let f=$("filterActivity").value,from=$("fromDate").value,to=$("toDate").value;if((from&&!isRealDate(from))||(to&&!isRealDate(to))||(from&&to&&from>to)){$("history").innerHTML="<p class=\"muted\">Please choose a valid date range; From date must be on or before To date.</p>";return}let list=[...state.entries].sort((a,b)=>b.date.localeCompare(a.date)||b.created-b.created).filter(e=>(!f||e.activity===f)&&(!from||e.date>=from)&&(!to||e.date<=to));$("history").innerHTML=list.length?list.map(e=>`<div class="log"><div><div class="log-title">${activityEmoji(e.activity)} ${escapeHtml(e.activity)} · ${e.minutes} min</div><div class="tiny">${e.date} · Energy ${e.energy}/5 ${e.calories?`· ~${e.calories} kcal`:""}</div></div><div class="log-actions"><button class="btn secondary small" data-edit="${e.id}">Edit</button><button class="btn danger small" data-delete="${e.id}">Delete</button></div></div>`).join(""):`<p class="muted">${translations[$("language").value].noHistory}</p>`}
+function populateSelects(){let opts=activities.map(a=>`<option value="${a[0]}">${a[1]} ${a[0]}</option>`).join("");$("manualActivity").innerHTML=opts;$("editActivity").innerHTML=opts;$("filterActivity").innerHTML=`<option value="">${translations.en.all}</option>`+opts}
+function renderActivities(){$("activities").innerHTML=activities.slice(0,9).map(a=>`<button class="activity ${selectedActivity===a[0]?"selected":""}" data-activity="${a[0]}"><span>${a[1]}</span><b>${a[0]}</b></button>`).join("");$("botSuggestion").textContent=suggestDuration(selectedActivity)}
+function suggestDuration(activity){let recent=state.entries.filter(e=>e.activity===activity).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);if(!recent.length)return `Abhi Bot: For ${activity}, you could start with a comfortable 15–20 minutes. Adjust to how you feel.`;let avg=recent.reduce((s,e)=>s+e.minutes,0)/recent.length;let energy=recent.reduce((s,e)=>s+e.energy,0)/recent.length;let d=Math.round(Math.max(10,Math.min(40,avg*(energy<=2?.75:energy>=4?1:.9)))/5)*5;return `Abhi Bot suggestion: around ${d} minutes for ${activity}, based on your recent sessions. You can change it or choose rest. This is a suggestion, not a target.`}
+function addEntry(activity,minutes,date,energy){if(!activities.some(a=>a[0]===activity)||!Number.isInteger(minutes)||minutes<1||minutes>1440||!isRealDate(date)||date>today()||!Number.isInteger(Number(energy))||Number(energy)<1||Number(energy)>5){alert("Please check the activity, positive minutes, date and energy rating.");return false}state.entries.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),activity,minutes,date,energy:Number(energy),created:Date.now(),calories:estimateCalories(activity,minutes)});persist();if(window.fitstreakPush)window.fitstreakPush.recordActivity(date).catch(()=>{});render();return true}
+function estimateCalories(activity,minutes){let kg=Number(state.profile.weight);if(!kg)return null;let met={Walking:3.3,Running:7,Yoga:2.5,Gym:4,Cycling:5.5,Sports:5,Dance:4.5,Stretching:2,Swimming:6,Other:3}[activity]||3;return Math.round(met*3.5*kg/200*minutes)}
+function startTimer(){if(timerState==="running")return;let mins=Number($("duration").value);if(!Number.isInteger(mins)||mins<1||mins>600){alert("Choose a duration from 1 to 600 minutes.");return}timerState="running";timerStart=Date.now();$("timerStatus").textContent="Workout in progress";$("startBtn").disabled=true;$("pauseBtn").disabled=false;$("resumeBtn").disabled=true;$("stopBtn").disabled=false;tick=setInterval(updateTimer,500);updateTimer()}
+function elapsed(){return elapsedBefore+(timerState==="running"?Date.now()-timerStart:0)}
+function updateTimer(){let ms=elapsed(),s=Math.floor(ms/1000),m=Math.floor(s/60),sec=s%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");let q=Math.floor(ms/300000);if(q>quoteIndex){quoteIndex=q;$("quote").textContent=quotes[(q-1)%quotes.length]}let target=Number($("duration").value)*60000;if(ms>=target){pauseTimer();$("timerStatus").textContent="Planned time reached. Finish when you are ready.";openFinish()}}
+function pauseTimer(){if(timerState!=="running")return;elapsedBefore+=Date.now()-timerStart;timerState="paused";clearInterval(tick);$("timerStatus").textContent="Paused";$("pauseBtn").disabled=true;$("resumeBtn").disabled=false}
+function resumeTimer(){if(timerState!=="paused")return;timerState="running";timerStart=Date.now();tick=setInterval(updateTimer,500);$("timerStatus").textContent="Workout in progress";$("pauseBtn").disabled=false;$("resumeBtn").disabled=true}
+function stopTimer(){if(timerState==="running")elapsedBefore+=Date.now()-timerStart;clearInterval(tick);timerState="idle";pendingWorkout={activity:selectedActivity,minutes:Math.max(1,Math.round(elapsedBefore/60000))};if(elapsedBefore<60000){resetTimer();$("timerStatus").textContent="Session stopped before one full minute; nothing saved.";return}openFinish()}
+function openFinish(){if(!pendingWorkout)pendingWorkout={activity:selectedActivity,minutes:Math.max(1,Math.round(elapsed()/60000))};$("energyModal").classList.add("open")}
+function resetTimer(){$("timer").textContent="00:00";elapsedBefore=0;timerStart=0;quoteIndex=0;timerState="idle";clearInterval(tick);$("startBtn").disabled=false;$("pauseBtn").disabled=true;$("resumeBtn").disabled=true;$("stopBtn").disabled=true;$("quote").textContent=""}
+function closeFinish(save){$("energyModal").classList.remove("open");if(save&&pendingWorkout){let energy=$("finishEnergy").value;if(!energy){alert("Please choose an energy rating.");$("energyModal").classList.add("open");return}addEntry(pendingWorkout.activity,pendingWorkout.minutes,today(),Number(energy))}pendingWorkout=null;$("finishEnergy").value="";resetTimer();$("timerStatus").textContent="Ready when you are"}
+function editEntry(id){let e=state.entries.find(x=>x.id===id);if(!e)return;$("editId").value=id;$("editActivity").value=e.activity;$("editMinutes").value=e.minutes;$("editDate").value=e.date;$("editDate").max=today();$("editEnergy").value=e.energy;$("editModal").classList.add("open")}
+function abhiReply(command){
+ const raw=String(command||'').trim(),q=raw.toLowerCase(),sum=total(),days=new Set(weekEntries().map(e=>e.date)).size,left=Math.max(0,state.goal-sum),pct=Math.min(100,Math.round(sum/state.goal*100));
+ const bn=$("language").value==='bn',hi=$("language").value==='hi';let answer='';
+ if(!raw||/^(hi|hello|hey|হাই|হ্যালো|নমস্কার)$/i.test(raw)) answer=bn?'হাই! কী জানতে চাও? তোমার progress, duration suggestion, বা motivation—আমি সাহায্য করছি।':hi?'नमस्ते! अपनी प्रगति, समय के सुझाव या प्रेरणा के बारे में पूछें।':'Hi! Ask me about your progress, a duration suggestion, or motivation.';
+ else if(/progress|goal|minute|কত|প্রগ্রেস|লক্ষ্য|अग्रगति|लक्ष्य|मिनट/.test(q)) answer=bn?`এই ৭ দিনে ${sum} মিনিট activity হয়েছে, ${days} দিন active ছিলে। তোমার goal-এর ${pct}% পূরণ হয়েছে; ${left} মিনিট বাকি। নিজের স্বাচ্ছন্দ্য অনুযায়ী এগোও।`:hi?`पिछले 7 दिनों में ${sum} मिनट गतिविधि हुई और ${days} सक्रिय दिन रहे। लक्ष्य का ${pct}% पूरा है; ${left} मिनट बाकी हैं। अपनी सहज गति से आगे बढ़ें।`:`You’ve logged ${sum} active minutes across ${days} active days in the last 7 days. That’s ${pct}% of your goal, with ${left} minutes remaining. Keep it comfortable—there’s no need to rush.`;
+ else if(/suggest|duration|time|কতক্ষণ|সময়|সময়|সময় বল|समय|कितनी देर/.test(q)) answer=suggestDuration(selectedActivity)+ (bn?' সময়টা তুমি বদলাতে পারো।':hi?' आप चाहें तो समय बदल सकते हैं।':' You can change the duration anytime.');
+ else if(/pattern|trend|energy|কেমন যাচ্ছে|প্যাটার্ন|এনার্জি|ऊर्जा|पैटर्न/.test(q)) {updateCoachInsights();answer=bn?'তোমার গত ৭ দিনের consistency, energy rating ও বেশি করা activity দেখে উপরের Activity Intelligence অংশে insight আপডেট করেছি।':'I’ve refreshed your activity-pattern, energy and top-activity insights above. These are based on your saved last-7-day records.';}
+ else if(/motivat|quote|inspire|উৎসাহ|মোটিভ|অনুপ্রেরণা|हौसला|प्रेरणा/.test(q)) {const qs=bn?['একটু একটু করেই অভ্যাস তৈরি হয়। নিজের গতিতে এগোও।','আজকের ছোট পদক্ষেপও গুরুত্বপূর্ণ।','বিশ্রামও progress-এর অংশ।']:hi?['छोटे कदम भी मायने रखते हैं। अपनी गति से आगे बढ़ें।','हर दिन एक नई शुरुआत हो सकती है।','आराम भी प्रगति का हिस्सा है।']:quotes;answer=qs[Math.floor(Math.random()*qs.length)];}
+ else if(/rest|tired|low energy|ক্লান্ত|বিশ্রাম|অসুস্থ|থাম|आराम|थका|कम ऊर्जा/.test(q)) answer=bn?'ক্লান্ত বা অসুস্থ লাগলে বিশ্রাম নেওয়া ঠিক আছে। আজ workout না করলেও সমস্যা নেই। ভালো লাগলে পরে হালকা movement বেছে নিতে পারো।':hi?'थकान या अस्वस्थता हो तो आराम करना ठीक है। आज व्यायाम छोड़ना भी ठीक है। बेहतर महसूस होने पर हल्की गतिविधि चुनें।':'If you feel tired or unwell, resting is a valid choice. It’s okay to skip a workout today. When you feel better, you can choose a gentle activity.';
+ else if(/activity|workout|choose|কোন|অ্যাক্টিভিটি|ব্যায়াম|ব্যায়াম|गतिविधि|व्यायाम/.test(q)) answer=bn?'কোন activity করবে সেটা তুমি ঠিক করবে। Activity tab-এ গিয়ে পছন্দেরটি বেছে নাও; আমি শুধু সময়ের পরামর্শ দেব।':hi?'कौन-सी गतिविधि करनी है, यह आप तय करें। Activity टैब में चुनें; मैं केवल समय सुझाऊँगा।':'You decide which activity to do. Choose it on the Activity tab; I’ll only suggest a duration.';
+ else answer=bn?'আমি এখন progress, goal, duration suggestion, motivation ও rest নিয়ে সাহায্য করতে পারি। যেমন লিখো: “আমার progress কেমন?”':hi?'मैं अभी प्रगति, लक्ष्य, समय के सुझाव, प्रेरणा और आराम के बारे में मदद कर सकता हूँ।':'I can help with progress, weekly goals, duration suggestions, motivation, and rest. Try asking “How is my progress?” or “Suggest a duration.”';
+ $("abhiReply").textContent=answer;
+}
+function notificationText(){const bn=$("language").value==="bn",hi=$("language").value==="hi";return bn?{title:"FitStreak · Abhi Bot",body:"তোমার শেষ activity-এর পর ৩ দিন কেটে গেছে। ইচ্ছে হলে ছোট্ট, আরামদায়কভাবে আবার শুরু করতে পারো।"}:hi?{title:"FitStreak · Abhi Bot",body:"आपकी पिछली गतिविधि के बाद 3 दिन हो गए हैं। चाहें तो आरामदायक छोटे कदम से फिर शुरू करें।"}:{title:"FitStreak · Abhi Bot",body:"It’s been 3 days since your last activity. If you feel ready, restart with a comfortable small step."}}
+function updateNotificationStatus(){
+ const el=$("notificationStatus");
+ if(!("Notification" in window)){el.textContent="Notifications are not supported in this browser."; $("enableNotifications").disabled=true;return}
+ if(Notification.permission==="denied"){el.textContent="Notifications blocked in browser settings";return}
+ el.textContent=window.fitstreakPushConfigured?"Push setup available · permission "+Notification.permission:"Push setup needs Firebase configuration (see README).";
+}
+async function enableNotifications(){
+ if(!("Notification" in window)){updateNotificationStatus();return}
+ if(!window.fitstreakPushConfigured){$("notificationStatus").textContent="Add your Firebase web config and VAPID public key first. See README.";return}
+ $("enableNotifications").disabled=true;
+ try{
+   const result=await window.fitstreakPush.enable();
+   $("notificationStatus").textContent=result||"Background reminders enabled.";
+ }catch(e){$("notificationStatus").textContent="Could not enable reminders: "+(e.message||"check Firebase setup");}
+ finally{$("enableNotifications").disabled=false;}
+}
+function checkReturnReminder(){
+ const previous=localStorage.getItem("fitstreak_last_open");
+ const previousDate=previous?fmtDate(new Date(previous)):null;
+ const gap=previousDate?daysSince(previousDate):null;
+ // Browser-only reminder: evaluated on a later visit. Background push while closed needs a server.
+ if(gap!==null&&gap>=3&&'Notification' in window&&Notification.permission==="granted"){
+  const marker="fitstreak_return_notice_"+previousDate;
+  if(!localStorage.getItem(marker)){const msg=notificationText();try{if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(reg=>reg.showNotification(msg.title,{body:msg.body,tag:"fitstreak-inactivity"}));}else{new Notification(msg.title,{body:msg.body,tag:"fitstreak-inactivity"});}localStorage.setItem(marker,"1")}catch(e){}}
+ }
+ localStorage.setItem("fitstreak_last_open",new Date().toISOString());
+}
+function bind(){ $("language").addEventListener("change",()=>{render();renderActivities()});$("saveGoal").onclick=()=>{let n=Number($("goalInput").value);if(!Number.isInteger(n)||n<1||n>10080){alert("Goal must be between 1 and 10080 minutes.");return}state.goal=n;persist();render()};
+$("activities").onclick=e=>{let b=e.target.closest("[data-activity]");if(!b)return;selectedActivity=b.dataset.activity;renderActivities()};$("startBtn").onclick=startTimer;$("pauseBtn").onclick=pauseTimer;$("resumeBtn").onclick=resumeTimer;$("stopBtn").onclick=stopTimer;
+$("addEntry").onclick=()=>{if(addEntry($("manualActivity").value,Number($("manualMinutes").value),$("manualDate").value,Number($("manualEnergy").value))){$("manualMinutes").value="";$("manualEnergy").value=""}};
+["filterActivity","fromDate","toDate"].forEach(id=>$(id).addEventListener("change",renderHistory));
+$("history").onclick=e=>{let ed=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(ed)editEntry(ed.dataset.edit);if(del&&confirm("Delete this activity?")){state.entries=state.entries.filter(x=>x.id!==del.dataset.delete);persist();render()}};
+$("updateEntry").onclick=()=>{let e=state.entries.find(x=>x.id===$("editId").value),m=Number($("editMinutes").value),d=$("editDate").value,en=Number($("editEnergy").value);if(!e||!Number.isInteger(m)||m<1||m>1440||!isRealDate(d)||d>today()||!Number.isInteger(en)||en<1||en>5){alert("Check the values and date.");return}e.activity=$("editActivity").value;e.minutes=m;e.date=d;e.energy=en;e.calories=estimateCalories(e.activity,m);persist();if(window.fitstreakPush)window.fitstreakPush.recordActivity(d).catch(()=>{});$("editModal").classList.remove("open");render()};
+$("cancelEdit").onclick=()=>$("editModal").classList.remove("open");$("finishSave").onclick=()=>closeFinish(true);$("finishCancel").onclick=()=>closeFinish(false);
+$("saveProfile").onclick=()=>{let w=$("weight").value;if(w&&(Number(w)<20||Number(w)>300)){alert("Enter a valid weight or leave it blank.");return}state.profile={name:$("displayName").value.trim(),weight:w?Number(w):""};state.entries.forEach(e=>e.calories=estimateCalories(e.activity,e.minutes));persist();render()};
+$("saveMissed").onclick=()=>{let reason=$("missedReason").value;if(!reason){alert("Choose a reason first.");return}state.missed[today()]=reason;persist();let advice={"Busy with studies":"Try a short movement break when convenient. Keep it flexible.","Family or personal work":"A busy day happens. Resume when you have time.","Not feeling well":"Prioritise recovery. Skip exercise if you feel unwell.","Needed rest":"Rest is part of a balanced routine. No need to make up missed minutes.","Bad weather":"If safe and comfortable, try gentle indoor movement another day.","Forgot":"A simple reminder may help next time; no guilt needed.","Other":"Notice what made it difficult and choose a small, realistic next step."};$("missedAdvice").textContent=advice[reason]};
+$("botFab").onclick=()=>$("abhiDashboard").scrollIntoView({behavior:"smooth",block:"center"});
+$("enableNotifications").onclick=enableNotifications;updateNotificationStatus();$("abhiForm").onsubmit=e=>{e.preventDefault();let v=$("abhiInput").value;abhiReply(v);$("abhiInput").value=""};
+document.querySelectorAll("[data-botcmd]").forEach(b=>b.onclick=()=>abhiReply(b.dataset.botcmd));
+}
+populateSelects();checkReturnReminder();$("manualDate").value=today();$("editDate").max=today();$("manualDate").max=today();render();renderActivities();bind();
+function showView(view){document.querySelectorAll('main.grid [data-page]').forEach(el=>el.classList.toggle('page-hidden',el.dataset.page!==view));document.querySelectorAll('.nav-btn').forEach(el=>el.classList.toggle('active',el.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'});if(view==='progress'){renderProgress();renderHistory()}}
+document.querySelectorAll('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));$("dashboardStart").addEventListener("click",()=>showView("activity"));showView('home');
+</script>
+<script src="firebase-config.js"></script>\n<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>\n<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>\n<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>\n<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging-compat.js"></script>\n<script src="push-client.js"></script>\n<script>if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./firebase-messaging-sw.js").catch(()=>{});}</script>\n</body>
+</html>
