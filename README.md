@@ -1,3 +1,4 @@
+
 # FitStreak 🔥
 
 A smart weekly activity tracker that helps students stay consistent with fitness using AI-powered insights.
