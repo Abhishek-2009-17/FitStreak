@@ -52,7 +52,14 @@ Abhi Bot gives 2+ smart messages that change with your data. If you are inactive
 ## Tools Used
 - HTML, CSS, JavaScript
 - GitHub Pages for Hosting
-- AI Tools for Building and Debugging
+## 🤖 AI Tools Used
+
+This project was built with the help of AI tools:
+
+- **ChatGPT** - For code suggestions, logic building, and README documentation
+- **Meta AI** - For debugging, fixing UI issues, and improving features
+
+All core logic, design, and implementation were done by me, AI was used as an assistant for guidance and debugging.
 
 ## Screenshots
 <img width="720" height="1600" alt="1000312951" src="https://github.com/user-attachments/assets/74a86f6a-ef7a-4a50-8505-02ff820bc617" />
