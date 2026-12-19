@@ -30,6 +30,18 @@ View total active minutes, active days, top activity, consistency score, and ene
 
 **F6 - Smart Alerts (Abhi Bot)**
 Abhi Bot gives 2+ smart messages that change with your data. If you are inactive for 2 days, it warns you. It also calculates how many minutes you need daily to reach your goal before the deadline date.
+## ✨ Extra Features
+
+- **Smart Workout Suggestions** - Suggests workout duration based on user activity and past performance
+- **Activity Timer** - Start, Pause, Resume and Stop functionality for live workouts
+- **Multiple Activities** - Supports Yoga, Gym, Walking, Running, Cycling, Sports, Dance and more
+- **Energy Rating** - Rate energy level from 1 to 5 after each activity
+- **Missed-Day Reason Tracking** - Select a reason when an activity day is missed
+- **AI-based Missed-Day Suggestions** - Abhi Bot gives personalized suggestions based on the missed-day reason
+- **Calorie Estimation** - Shows approximate calories burned based on activity, duration and weight
+- **Personal Profile** - Save optional display name and weight for personalization
+- **Multilingual Interface** - Switch between English, Bengali and Hindi
+- **Recovery-aware Suggestions** - Suggests a comfortable workout duration based on activity history and energy rating<img width="720" height="1600" alt="1000313000" src="https://github.com/user-attachments/assets/3bfb5a6c-9ba9-4b3d-818a-2c3850f02318" />
 
 ## How To Use
 1. Open the Live App link.
