@@ -41,7 +41,7 @@ Abhi Bot gives 2+ smart messages that change with your data. If you are inactive
 - **Calorie Estimation** - Shows approximate calories burned based on activity, duration and weight
 - **Personal Profile** - Save optional display name and weight for personalization
 - **Multilingual Interface** - Switch between English, Bengali and Hindi
-- **Recovery-aware Suggestions** - Suggests a comfortable workout duration based on activity history and energy rating<img width="720" height="1600" alt="1000313000" src="https://github.com/user-attachments/assets/3bfb5a6c-9ba9-4b3d-818a-2c3850f02318" />
+- **Recovery-aware Suggestions** - Suggests a comfortable workout duration based on activity history and energy rating
 
 ## How To Use
 1. Open the Live App link.
@@ -60,3 +60,4 @@ Abhi Bot gives 2+ smart messages that change with your data. If you are inactive
 <img width="720" height="1600" alt="1000312950" src="https://github.com/user-attachments/assets/1b176c60-d058-43e2-a6b9-750443113911" />
 <img width="720" height="1600" alt="1000312949" src="https://github.com/user-attachments/assets/577b1a79-1655-4b5e-b351-82e2588c4a7b" />
 <img width="720" height="1600" alt="1000312948" src="https://github.com/user-attachments/assets/af96b9c8-7c70-4aca-b08f-b9b0d81fc7d9" />
+<img width="720" height="1600" alt="1000313000" src="https://github.com/user-attachments/assets/30d033af-0d9b-4a1b-b7a1-fc7346505096" />
